@@ -90,7 +90,7 @@ void* arena_realloc(Arena* arena, void* ptr, const u64 s_realloc) {
   if (ptr == NULL)
     return arena_alloc(arena, s_realloc);
 
-  if (!__arena_ptr_in_arena(arena, ptr))
+  if (!__arena_valid_alloc(&arena, ptr))
     return NULL;
 
   void* new_ptr = arena_alloc(arena, s_realloc);
@@ -274,7 +274,7 @@ void* pool_realloc(Pool* pool, void* ptr, const u64 s_realloc) {
   if (ptr == NULL)
     return pool_alloc(pool, s_realloc);
   
-  if (!__pool_ptr_in_pool(pool, ptr))
+  if (!__pool_valid_alloc(&pool, ptr))
     return NULL;
 
   void* new_ptr = pool_alloc(pool, s_realloc);
